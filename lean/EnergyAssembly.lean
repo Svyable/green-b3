@@ -1,7 +1,7 @@
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-!
 # Finite energy-split assembly (Parseval bookkeeping piece)
@@ -28,8 +28,10 @@ variable {ι : Type*} [DecidableEq ι]
 for any finset of frequencies inside a finset of all frequencies. -/
 theorem energy_split (E : ι → ℝ) {all low : Finset ι} (h : low ⊆ all) :
     ∑ r ∈ all, E r = (∑ r ∈ low, E r) + ∑ r ∈ all \ low, E r := by
-  rw [← Finset.sum_sdiff h]
+  rw [add_comm]
+  exact (Finset.sum_sdiff h).symm
 
+omit [DecidableEq ι] in
 /-- Low-frequency energy is at most total energy when every frequency
 contributes nonnegative energy (e.g. `E r = ‖f̂ r‖^4`). The
 nonnegativity hypothesis is load-bearing: with a negative term the
@@ -39,6 +41,7 @@ theorem low_le_total (E : ι → ℝ) (hE : ∀ r, 0 ≤ E r)
     ∑ r ∈ low, E r ≤ ∑ r ∈ all, E r :=
   Finset.sum_le_sum_of_subset_of_nonneg h (fun r _ _ => hE r)
 
+omit [DecidableEq ι] in
 /-- Assembly sandwich: a supplied low-frequency lower bound (the
 Theorem 12 shape, here an explicit hypothesis) and a supplied
 total-energy upper bound (the Parseval/Lemma 16 side, also explicit)
@@ -61,6 +64,7 @@ theorem error_factor_le {a b c ε : ℝ}
   have hε : ε / 3 + ε / 3 + ε / 3 = ε := by ring
   rwa [hε] at h
 
+omit [DecidableEq ι] in
 /-- Boundary control: zero energy everywhere gives equality in
 `low_le_total` (the bound is not strict in general). -/
 theorem low_le_total_boundary {all low : Finset ι} (h : low ⊆ all) :
