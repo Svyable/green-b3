@@ -111,7 +111,7 @@
    "configFile": "lakefile.toml"
   }
  ],
- "name": "green-b3",
+ "name": "greenB3",
  "lakeDir": ".lake",
  "fixedToolchain": false
 }

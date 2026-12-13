@@ -1,4 +1,4 @@
-name = "green-b3"
+name = "greenB3"
 version = "0.1.0"
 defaultTargets = ["GreenB3"]
 
