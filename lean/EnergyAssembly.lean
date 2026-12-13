@@ -54,7 +54,11 @@ the caller), the total error factor is at most `ε`. This pins the
 shape `v/N + N²/(v²X) + X²/N` without choosing parameters. -/
 theorem error_factor_le {a b c ε : ℝ}
     (ha : a ≤ ε / 3) (hb : b ≤ ε / 3) (hc : c ≤ ε / 3) :
-    a + b + c ≤ ε := by linarith
+    a + b + c ≤ ε := by
+  have h : a + b + c ≤ ε / 3 + ε / 3 + ε / 3 :=
+    add_le_add (add_le_add ha hb) hc
+  have hε : ε / 3 + ε / 3 + ε / 3 = ε := by ring
+  rwa [hε] at h
 
 /-- Boundary control: zero energy everywhere gives equality in
 `low_le_total` (the bound is not strict in general). -/
