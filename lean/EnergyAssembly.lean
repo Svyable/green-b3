@@ -67,8 +67,8 @@ theorem error_factor_le {a b c ε : ℝ}
 omit [DecidableEq ι] in
 /-- Boundary control: zero energy everywhere gives equality in
 `low_le_total` (the bound is not strict in general). -/
-theorem low_le_total_boundary {all low : Finset ι} (h : low ⊆ all) :
-    ∑ r ∈ low, (0 : ℝ) = ∑ r ∈ all, (0 : ℝ) := by simp
+theorem low_le_total_boundary {all low : Finset ι} (_h : low ⊆ all) :
+    ∑ _r ∈ low, (0 : ℝ) = ∑ _r ∈ all, (0 : ℝ) := by simp
 
 end GreenB3Assembly
 
